@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RAE BACA</title>
+  <link rel="apple-touch-icon" sizes="180x180" href="fileimg/LogoWeb.ico">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <img src="fileimg/banner.jpg" alt="Banner RB">
+    <h1>RAE BACA</h1>
+  </header>
+
+  <!-- SIDEBAR -->
+  <div class="menu-btn" id="menuBtn">&#9776;</div>
+  <nav class="sidebar" id="sidebar">
+    <span class="close-btn" id="closeBtn">&times;</span>
+    <ul>
+      <li data-target="index.html" class="active">Home</li>
+      <li data-target="RAE.html">Manga</li>
+      <li data-target="Ebook.html">Ebook</li>
+      <li data-target="LN.html">Light Novel</li>
+      <li data-target="Novel.html">Novel</li>
+      <li data-target="Komik.htnk">Komik</li>
+      <li data-target="History.html">History</li>
+    </ul>
+  </nav>
+  
+  <main class="note-crsl" id="Note">
+  </main>
+  
+  <!-- POPUP DALIL MEMBACA -->
+<div id="popupDalil" class="popup-overlay">
+  <div class="popup-box">
+    <h2>Motivasi Membaca 📚</h2>
+    <p>
+      “Barangsiapa menempuh jalan untuk mencari ilmu,
+      Allah akan mudahkan baginya jalan menuju surga.”
+      <br><strong>(HR. Muslim)</strong>
+    </p>
+    <p>
+      “Allah akan meninggikan orang-orang yang beriman 
+      dan yang diberi ilmu pengetahuan beberapa derajat…”
+      <br><strong>(QS. Al-Mujadilah: 11)</strong>
+    </p>
+
+    <button class="btn-close-popup" onclick="closeDalilPopup()">Mulai Membaca!</button>
+  </div>
+</div>
+
+  <!-- CAROUSEL -->
+  <div class="carousel">
+    <div class="box" onclick="openPage('info-aisai.html')">
+      <img src="imgcvr/cover2.jpg" alt="Manga">
+      <div class="box-title">MANGA</div>
+    </div>
+    <div class="box" onclick="openPage('Ebook.html')">
+      <img src="imgcvr/cover7.jpg" alt="Ebook">
+      <div class="box-title">E-BOOK</div>
+    </div>
+    <div class="box" onclick="openPage('Komik.html')">
+      <img src="imgcvr/cover7.jpg" alt="Komik">
+      <div class="box-title">KOMIK</div>
+    </div>
+    <div class="box" onclick="openPage('LN.html')">
+      <img src="imgcvr/cover7.jpg" alt="Light Novel">
+      <div class="box-title">LIGHT NOVEL</div>
+    </div>
+    <div class="box" onclick="openPage('Novel.html')">
+      <img src="imgcvr/Cover7.jpg" alt="Novel">
+      <div class="box-title">NOVEL</div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <div class="about" id="about">
+    <h2><b>TENTANG WEB:</b></h2>
+    <p style="letter-spacing: 1.5px; line-height: 1.4;">Web <strong><em>"RAE BACA"</em></strong> menyediakan segala hal yang berbau literasi, mulai dari Baca Manga, Light Novel, Novel, dan lain-lain. Sebagian konten yang ada di sini termasuk hasil fansub/scanlation. Sementara sebagian lainnya adalah karya Original yang dibuat langsung oleh sang Kreator.</p>
+    <h3><i><u>"Menuju Indonesia Emas dengan cara MENINGKATKAN LITERASI!!!"</u></i></h3>
+    <h4>Dukung <u>"RAE BACA"</u> agar tetap update dengan cara donasi di:</h4>
+      <a href="https://trakteer.id/rae_baca" target="_blank">
+       <img src="fileimg/trakteer_logo.jpg" alt="Trakteer" style="width:50px; height:auto; border-radius:8px;">
+      </a>
+    <h4>Subcribe Youtube Kami:</h4>
+      <a href="https://youtube.com/@rae_rifky" target="_blank">
+       <img src="fileimg/Youtube.jpg" alt="Youtube" style="width:50px; height:auto; border-radius:8px;">
+      </a>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

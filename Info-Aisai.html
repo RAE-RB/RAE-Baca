@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Detail Aisai no Ura Aka</title>
+  <link rel="apple-touch-icon" sizes="180x180" href="fileimg/LogoWeb.ico">
+  <style>
+    @import
+    url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(to bottom,lightblue,white);
+      margin: 0;
+      padding: 20px;
+    }
+
+    .manga-detail {
+      max-width: 700px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .manga-detail img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    h1 {
+      text-align: center;
+      margin: 15px 0;
+      Background: linear-gradient(90deg, #ff0057, #ff7b00, #00c6ff, #0077b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .info-table {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 8px;
+      margin: 15px 0;
+    }
+
+    .info-table div {
+      padding: 8px 10px;
+      background: #f4f6f8;
+      border-radius: 6px;
+    }
+
+    .info-label {
+      font-weight: bold;
+      background: #e1e5ea;
+    }
+
+    .genres {
+      margin: 10px 0;
+    }
+
+    .genres span {
+      display: inline-block;
+      background: teal;
+      color: white;
+      padding: 5px 12px;
+      border-radius: 20px;
+      margin: 5px 5px 0 0;
+      font-size: 14px;
+      transition: background 0.3s;
+    }
+
+    .genres span:hover {
+      background: #3AAFA9;
+    }
+
+    p {
+      text-align: justify;
+      background: #fdfdfd;
+      padding: 12px;
+      border-radius: 8px;
+      box-shadow: inset 0 0 5px rgba(0,0,0,0.2);
+    }
+
+    .chapter-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: teal;
+      color: white;
+      padding: 10px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 20px;
+      font-size: 18px;
+      user-select: none;
+      transition: background 0.3s;
+    }
+
+    .chapter-toggle:hover {
+      background: #3AAFA9;
+    }
+
+    .arrow {
+      transition: transform 0.3s ease;
+    }
+
+    .arrow.down {
+      transform: rotate(90deg);
+    }
+
+    .chapter-list {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s ease;
+      margin-top: 10px;
+      border-left: 3px solid teal;
+      padding-left: 10px;
+    }
+
+    .chapter-list.show {
+      max-height: 500px; /* bisa disesuaikan */
+    }
+
+    .chapter {
+      background: #ecf0f1;
+      margin: 5px 0;
+      padding: 8px 12px;
+      border-radius: 6px;
+      transition: transform 0.2s, background 0.3s;
+      cursor: pointer;
+    }
+
+    .chapter:hover {
+      background: #d0d7de;
+      transform: translateX(5px);
+    }
+    
+   .popup-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+  }
+  .popup-box {
+    position: relative;
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    width: 300px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  }
+  
+  .popup-close {
+   position: absolute;
+   top: 8px;
+   right: 10px;
+   font-size: 20px;
+   font-weight: bold;
+   color: #333;
+   cursor: pointer;
+   transition: color 0.2s;
+   }
+
+   .popup-close:hover {
+    color: red;
+   }
+
+  .popup-buttons button {
+    margin: 5px;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  .btn-danger {
+    background: red;
+    color: white;
+  }
+  .btn-continue {
+    background: green;
+    color: white;
+  }
+  
+  </style>
+</head>
+<body>
+
+  <div class="manga-detail">
+    <img src="imgcvr/Cover2.jpg" alt="Cover Aisai">
+    <h1>Aisai no Ura Aka</h1>
+
+    <!-- tabel informasi -->
+    <div class="info-table">
+      <div class="info-label">Judul Manga</div><div>Aisai no Ura Aka</div>
+      <div class="info-label">Judul Indonesia</div><div>Sisi Gelap Istri Tercinta</div>
+      <div class="info-label">Ilustrator</div><div>Hakaru Itsuko</div>
+      <div class="info-label">Pengarang</div><div>Mita</div>
+      <div class="info-label">Penerbit</div><div>Kodansha</div>
+      <div class="info-label">Status</div><div>Ongoing, Dimulai Sejak 23 Juli 2024</div>
+      <div class="info-label">Umur Pembaca</div><div>18 Tahun (minimal)</div>
+      <div class="info-label">Cara Baca</div><div>Kanan ke kiri</div>
+    </div>
+
+    <!-- genre tags -->
+    <div class="genres">
+      <span>Romance</span>
+      <span>Misteri</span>
+      <span>Thriller</span>
+      <span>Drama</span>
+      <span>Ecchi</span>
+      <span>Seinen</span>
+      <span>NTR Vibes</span>
+    </div>
+
+    <!-- deskripsi -->
+    <p>
+      Bercerita tentang Sousuke Yamada, seorang suami dengan kehidupan keluarga yang normal, yang secara tak sengaja menemukan video yang menunjukkan sosok mirip istrinya melakukan tindakan intim dengan pria lain. Kuat dugaan video itu direkam di sekolah dasar anaknya. Untuk mengungkap kebenaran, Sousuke memasuki dunia PTA (Parents–Teachers Association) yang penuh intrik dan rahasia. 
+    </p>
+
+    <!-- chapter toggle (jangan diubah) -->
+    <div class="chapter-toggle" id="toggleBtn">
+      Chapters <span class="arrow">▶</span>
+    </div>
+
+    <div class="chapter-list" id="chapterList">
+      <div class="chapter" onclick="openPopup('popup1')">Chapter 1: Untuk Istriku Tercinta by KOMIKU</div>
+      <div class="chapter" onclick="openPopup('popup2')">Chapter 2: PTA by KOMIKU</div>
+      <div class="chapter" onclick="openPopup('popup3')">Chapter 3: Pengawas Kelas yang Cabul by KOMIKU</div>
+      <div class="chapter" onclick="openPopup('popup4')">Chapter 4: Rencana Licik Akiba by KOMIKU</div>
+      <div class="chapter" onclick="openPopup('popup5')">Chapter 5: Pesta Sambutan by KOMIKU</div>
+      <div class="chapter" onclick="openPopup('popup6')">Chapter 6: Godaan Istri Matsuo by KOMIKU</div>
+      <div class="chapter" onclick="addToHistory('aisai','Aisai no Ura Aka','Chapter 7','imgcvr/Cover2.jpg','aisai-nua/Aisai-nua7.html','Manga'); 
+           window.location.href='aisai-nua/Aisai-nua7.html';">Chapter 7: Jebakan by RAE</div>
+      <div class="chapter" onclick="addToHistory('aisai','Aisai no Ura Aka','Chapter 8','imgcvr/Cover2.jpg','aisai-nua/Aisai-nua8.html','Manga'); 
+           window.location.href='aisai-nua/Aisai-nua8.html';">Chapter 8: Genmu</div>
+    </div>
+  </div>
+  
+  <!-- Tambahin popup -->
+<div class="popup-overlay" id="popup1">
+  <div class="popup-box">
+    <span class="popup-close" onclick="closePopup('popup1')">&times;</span>
+    <h2 style="color:red;">Peringatan!</h2>
+    <p>Chapter ini adalah hasil mirror dari web "KOMIKU". Akan lebih baik jika anda membacanya di web asli Komiku.</p>
+    <div class="popup-buttons">
+      <button class="btn-danger" onclick="window.location.href='https://komiku.org/aisai-no-ura-aka-chapter-01/'">Baca di Komiku</button>
+      <button class="btn-continue" 
+  onclick="addToHistory('aisai','Aisai no Ura Aka','Chapter 1','imgcvr/Cover2.jpg','aisai-nua/Aisai-nua1.html','Manga'); 
+           window.location.href='aisai-nua/Aisai-nua1.html';">
+  Tetap Baca Disini aja
+</button>
+    </div>
+  </div>
+</div>
+<div class="popup-overlay" id="popup2">
+  <div class="popup-box">
+    <span class="popup-close" onclick="closePopup('popup2')">&times;</span>
+    <h2 style="color:red;">Peringatan!</h2>
+    <p>Chapter ini adalah hasil mirror dari web "KOMIKU". Akan lebih baik jika anda membacanya di web asli Komiku.</p>
+    <div class="popup-buttons">
+      <button class="btn-danger" onclick="window.location.href='https://komiku.org/aisai-no-ura-aka-chapter-02/'">Baca di Komiku</button>
+      <button class="btn-continue" 
+  onclick="addToHistory('aisai','Aisai no Ura Aka','Chapter 2','imgcvr/Cover2.jpg','aisai-nua/Aisai-nua2.html','Manga'); 
+           window.location.href='aisai-nua/Aisai-nua2.html';">
+  Tetap Baca Disini aja
+</button>
+    </div>
+  </div>
+</div>
+<div class="popup-overlay" id="popup3">
+  <div class="popup-box">
+    <span class="popup-close" onclick="closePopup('popup3')">&times;</span>
+    <h2 style="color:red;">Peringatan!</h2>
+    <p>Chapter ini adalah hasil mirror dari web "KOMIKU". Akan lebih baik jika anda membacanya di web asli Komiku.</p>
+    <div class="popup-buttons">
+      <button class="btn-danger" onclick="window.location.href='https://komiku.org/aisai-no-ura-aka-chapter-03/'">Baca di Komiku</button>
+      <button class="btn-continue" 
+  onclick="addToHistory('aisai','Aisai no Ura Aka','Chapter 3','imgcvr/Cover2.jpg','aisai-nua/Aisai-nua3.html','Manga'); 
+           window.location.href='aisai-nua/Aisai-nua3.html';">
+  Tetap Baca Disini aja
+</button>
+    </div>
+  </div>
+</div>
+<div class="popup-overlay" id="popup4">
+  <div class="popup-box">
+    <span class="popup-close" onclick="closePopup('popup4')">&times;</span>
+    <h2 style="color:red;">Peringatan!</h2>
+    <p>Chapter ini adalah hasil mirror dari web "KOMIKU". Akan lebih baik jika anda membacanya di web asli Komiku.</p>
+    <div class="popup-buttons">
+      <button class="btn-danger" onclick="window.location.href='https://komiku.org/aisai-no-ura-aka-chapter-04/'">Baca di Komiku</button>
+      <button class="btn-continue" 
+  onclick="addToHistory('aisai','Aisai no Ura Aka','Chapter 4','imgcvr/Cover2.jpg','aisai-nua/Aisai-nua4.html','Manga'); 
+           window.location.href='aisai-nua/Aisai-nua4.html';">
+  Tetap Baca Disini aja
+</button>
+    </div>
+  </div>
+</div>
+<div class="popup-overlay" id="popup5">
+  <div class="popup-box">
+    <span class="popup-close" onclick="closePopup('popup5')">&times;</span>
+    <h2 style="color:red;">Peringatan!</h2>
+    <p>Chapter ini adalah hasil mirror dari web "KOMIKU". Akan lebih baik jika anda membacanya di web asli Komiku.</p>
+    <div class="popup-buttons">
+      <button class="btn-danger" onclick="window.location.href='https://komiku.org/aisai-no-ura-aka-chapter-05/'">Baca di Komiku</button>
+      <button class="btn-continue" 
+  onclick="addToHistory('aisai','Aisai no Ura Aka','Chapter 5','imgcvr/Cover2.jpg','aisai-nua/Aisai-nua5.html','Manga'); 
+           window.location.href='aisai-nua/Aisai-nua5.html';">
+  Tetap Baca Disini aja
+</button>
+    </div>
+  </div>
+</div>
+<div class="popup-overlay" id="popup6">
+  <div class="popup-box">
+    <span class="popup-close" onclick="closePopup('popup6')">&times;</span>
+    <h2 style="color:red;">Peringatan!</h2>
+    <p>Chapter ini adalah hasil mirror dari web "KOMIKU". Akan lebih baik jika anda membacanya di web asli Komiku.</p>
+    <div class="popup-buttons">
+      <button class="btn-danger" onclick="window.location.href='https://komiku.org/aisai-no-ura-aka-chapter-06/'">Baca di Komiku</button>
+      <button class="btn-continue" 
+  onclick="addToHistory('aisai','Aisai no Ura Aka','Chapter 6','imgcvr/Cover2.jpg','aisai-nua/Aisai-nua6.html','Manga'); 
+           window.location.href='aisai-nua/Aisai-nua6.html';">
+  Tetap Baca Disini aja
+</button>
+    </div>
+  </div>
+</div>
+
+  <script src="js/history.js"></script>
+  <script>
+    const toggleBtn = document.getElementById("toggleBtn");
+    const chapterList = document.getElementById("chapterList");
+    const arrow = toggleBtn.querySelector(".arrow");
+
+    toggleBtn.addEventListener("click", () => {
+      chapterList.classList.toggle("show");
+      arrow.classList.toggle("down");
+    });
+    
+  function openPopup(id) {
+  document.getElementById(id).style.display = "flex";
+}
+
+function closePopup(id) {
+  document.getElementById(id).style.display = "none";
+}
+  
+  function goToChapter(url) {
+    window.location.href = url;
+  }
+  </script>
+</body>
+</html>

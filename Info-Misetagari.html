@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Detail Misetagari no Tsuyuno-Chan</title>
+  <link rel="apple-touch-icon" sizes="180x180" href="fileimg/LogoWeb.ico">
+  <style>
+    @import
+    url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(to bottom,lightblue,white);
+      margin: 0;
+      padding: 20px;
+    }
+
+    .manga-detail {
+      max-width: 700px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .manga-detail img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    h1 {
+      text-align: center;
+      margin: 15px 0;
+      Background: linear-gradient(90deg, #ff0057, #ff7b00, #00c6ff, #0077b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .info-table {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 8px;
+      margin: 15px 0;
+    }
+
+    .info-table div {
+      padding: 8px 10px;
+      background: #f4f6f8;
+      border-radius: 6px;
+    }
+
+    .info-label {
+      font-weight: bold;
+      background: #e1e5ea;
+    }
+
+    .genres {
+      margin: 10px 0;
+    }
+
+    .genres span {
+      display: inline-block;
+      background: teal;
+      color: white;
+      padding: 5px 12px;
+      border-radius: 20px;
+      margin: 5px 5px 0 0;
+      font-size: 14px;
+      transition: background 0.3s;
+    }
+
+    .genres span:hover {
+      background: #3AAFA9;
+    }
+
+    p {
+      text-align: justify;
+      background: #fdfdfd;
+      padding: 12px;
+      border-radius: 8px;
+      box-shadow: inset 0 0 5px rgba(0,0,0,0.1);
+    }
+
+    .chapter-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: teal;
+      color: white;
+      padding: 10px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 20px;
+      font-size: 18px;
+      user-select: none;
+      transition: background 0.3s;
+    }
+
+    .chapter-toggle:hover {
+      background: #3AAFA9;
+    }
+
+    .arrow {
+      transition: transform 0.3s ease;
+    }
+
+    .arrow.down {
+      transform: rotate(90deg);
+    }
+
+    .chapter-list {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s ease;
+      margin-top: 10px;
+      border-left: 3px solid teal;
+      padding-left: 10px;
+    }
+
+    .chapter-list.show {
+      max-height: 500px; /* bisa disesuaikan */
+    }
+
+    .chapter {
+      background: #ecf0f1;
+      margin: 5px 0;
+      padding: 8px 12px;
+      border-radius: 6px;
+      transition: transform 0.2s, background 0.3s;
+      cursor: pointer;
+    }
+
+    .chapter:hover {
+      background: #d0d7de;
+      transform: translateX(5px);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="manga-detail">
+    <img src="imgcvr/Cover1.jpg" alt="Cover Misetagari">
+    <h1>Misetagari no Tsuyuno-Chan</h1>
+
+    <!-- tabel informasi -->
+    <div class="info-table">
+      <div class="info-label">Judul Manga</div><div>Misetagari no Tsuyuno-Chan</div>
+      <div class="info-label">Judul Indonesia</div><div>Tsuyuno-Chan yang Suka Pamer</div>
+      <div class="info-label">Ilustrator</div><div>Furumoto Takeru</div>
+      <div class="info-label">Pengarang</div><div>Furumoto Takeru</div>
+      <div class="info-label">Penerbit</div><div>Shinchōsha</div>
+      <div class="info-label">Status</div><div>Ongoing, Dimulai Sejak 11 September 2020</div>
+      <div class="info-label">Umur Pembaca</div><div>17 Tahun (minimal)</div>
+      <div class="info-label">Cara Baca</div><div>Kanan ke kiri</div>
+    </div>
+
+    <!-- genre tags -->
+    <div class="genres">
+      <span>Seinen</span>
+      <span>Ecchi</span>
+      <span>Komedi</span>
+      <span>Fetish</span>
+      <span>Slice of Life</span>
+    </div>
+
+    <!-- deskripsi -->
+    <p>
+      Tsuyuno, seorang siswi SMA, suka mendapat perhatian dari orang lain, terutama perhatian lewat tatapan. Dia suka memamerkan bagian tubuhnya, khususnya ketiaknya (“waki”) dan tidak terlalu peduli siapa yang melihat — mau laki-laki manapun, kecuali jika perhatian itu dari seseorang yang tidak dia sukai atau membuatnya malu. Suatu hari, dia menyadari bahwa ada seorang anak laki-laki yang sering menatap ketiaknya (yang dijuluki “sniper-kun”). Tatapan ini menarik perhatian Tsuyuno, membuatnya penasaran, dan perlahan dia mulai “melayani” atau membiarkan perhatian itu berkembang — tidak dengan cara romantis konvensional, tapi lebih ke interaksi fetish / ketertarikan visual. Selain itu, ada juga teman masa kecilnya, Naru, yang punya perasaan terhadap Tsuyuno, dan situasi mulai rumit ketika dinamika perhatian, tatapan, perasaan malu, dan keinginan mulai muncul. Seiring cerita berkembang, hubungan antar karakter, konflik batin Tsuyuno akan ketertarikan & eksposur, dan bagaimana dia menangani perasaan malu, keinginan, sosial, ikut muncul.
+    </p>
+
+    <!-- chapter toggle (jangan diubah) -->
+    <div class="chapter-toggle" id="toggleBtn">
+      Chapters <span class="arrow">▶</span>
+    </div>
+
+    <div class="chapter-list" id="chapterList">
+      <div class="chapter" onclick="addToHistory('Misetagari','Misetagari no Tsuyuno-Chan','Chapter 1','imgcvr/Cover1.jpg','i_dmsy/Misetagari1.html','Manga'); window.location.href='i_dmsy/Misetagari1.html';">Chapter 1: Aku Tidak Keberatan Menunjukannya padamu</div>
+    </div>
+
+  <script src="js/history.js"></script>
+  <script>
+    const toggleBtn = document.getElementById("toggleBtn");
+    const chapterList = document.getElementById("chapterList");
+    const arrow = toggleBtn.querySelector(".arrow");
+
+    toggleBtn.addEventListener("click", () => {
+      chapterList.classList.toggle("show");
+      arrow.classList.toggle("down");
+    });
+    
+    function goToChapter(url) {
+  window.location.href = url; // pindah ke file HTML sesuai url
+}
+  </script>
+
+</body>
+</html>

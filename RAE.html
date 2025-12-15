@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manga</title>
+  <link rel="apple-touch-icon" sizes="180x180" href="fileimg/LogoWeb.ico">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/RAE.css">
+</head>
+<body>
+  <header>
+    <h1>Manga</h1>
+    <input type="text" id="search" placeholder="Cari Manga...">
+  </header>
+<!-- SIDEBAR -->
+  <div class="menu-btn" id="menuBtn">&#9776;</div>
+  <nav class="sidebar" id="sidebar">
+    <span class="close-btn" id="closeBtn">&times;</span>
+    <ul>
+      <li data-target="index.html">Home</li>
+      <li data-target="RAE.html" class="active">Manga</li>
+      <li data-target="Ebook.html">Ebook</li>
+      <li data-target="LN.html">Light Novel</li>
+      <li data-target="Novel.html">Novel</li>
+      <li data-target="Komik.html">Komik</li>
+      <li data-target="History.html">History</li>
+    </ul>
+  </nav>
+
+  <main id="manga-list">
+  </main>
+
+  <script src="js/RAE.js"></script>
+</body>
+</html>
